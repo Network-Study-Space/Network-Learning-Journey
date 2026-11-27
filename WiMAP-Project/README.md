@@ -51,7 +51,7 @@ This repository bridges academic research with practical network security automa
 
 ---
 
-* **Download Only This Project (`WiMAP-Project`):** [Click here to download ZIP directly](https://github.io)
+* **Download Only This Project (`WiMAP-Project`):** [Click here to download ZIP directly](https://download-directory.github.io/?url=https://github.com/Network-Study-Space/Network-Learning-Journey/tree/main/WiMAP-Project)
 
 
 
