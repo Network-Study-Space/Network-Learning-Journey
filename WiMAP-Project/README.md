@@ -38,15 +38,15 @@ This repository bridges academic research with practical network security automa
 ## 🚀 How to Run
 1. **Install required dependencies:**
    ```bash
-   pip install pandas numpy matplotlib
+   py -m pip install pandas numpy matplotlib
    ```
 2. **Run Part 1 (Static AP Localization & Signal Analysis):**
    ```bash
-   python src/1_static_wimap.py
+   python py src/1_static_wimap.py
    ```
 3. **Run Part 2 (Dynamic Live Rogue AP Radar):**
    ```bash
-   python src/2_dynamic_live_radar.py
+   python py src/2_dynamic_wimap_tracker.py
    ```
 
 ---
