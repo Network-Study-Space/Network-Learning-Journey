@@ -1,38 +1,57 @@
-# WiMAP: Indoor Access Point Localization & RF Signal Analysis
+# WiMAP: Static & Dynamic Indoor Access Point Localization
 
-A Python implementation and experimental validation of the **WiMAP** (*Where is My Access Point*) algorithm for indoor Wi-Fi router localization using Received Signal Strength Indicator (**RSSI**) measurements.
+A comprehensive Python implementation, experimental validation, and real-time tracking extension of the **WiMAP** (*Where is My Access Point*) algorithm for indoor Wi-Fi Access Point localization using Received Signal Strength Indicator (**RSSI**) measurements.
+
+---
 
 ## 📌 Project Overview
-Locating unauthorized or rogue Access Points (APs) in unknown indoor environments is critical for wireless network security. Traditional geometric algorithms like **Centroid** suffer from high localization errors due to multipath propagation and wall attenuation in distant measurements. 
+Locating unauthorized or rogue Access Points (APs) in unknown indoor environments is a critical challenge in wireless network security. Traditional geometric algorithms like **Centroid** suffer from high localization errors due to multipath propagation, shadowing, and wall attenuation in distant measurements.
 
-This project implements the **WiMAP** approach, which filters out noisy distant signals by selecting only the **top 20% strongest RSSI measurements** to accurately estimate the Access Point's coordinates with minimal computational overhead.
+This repository bridges academic research with practical network security automation across **two main phases**:
+1. **Static AP Localization (Core Paper Implementation):** Automates path-loss modeling and benchmarks the **WiMAP (Top 20% strongest RSSI filtering)** algorithm against the standard **Centroid** method using both synthetic test data and real indoor floor-plan measurements.
+2. **Dynamic Rogue AP Radar (Proposed Extension):** Extends the WiMAP concept to track a **moving Rogue Access Point** in real time. By simulating crowdsourced telemetry from mobile devices inside a building and applying a sliding time-window approach, the radar continuously updates and visualizes the attacker's trajectory.
 
-## 🛠️ Features
+---
+
+## ✨ Key Features
 * **Path-Loss Modeling:** Computes linear regression between RSSI and `10 * log10(d)` to extract reference signal power (**RSSI at 1m**), propagation exponent (**n**), and shadowing standard deviation (**σ**).
 * **Throughput Analysis:** Evaluates Wi-Fi link data rate degradation over indoor distances.
-* **Algorithm Comparison:** Benchmarks **WiMAP (Top 20%)** against the standard **Centroid** localization method in terms of Euclidean error rate (in meters).
-* **2D Spatial Visualization:** Generates an indoor heatmap plotting measurement points, selected top 20% nodes, actual AP position, and estimated positions.
+* **Algorithm Benchmarking:** Compares **WiMAP (Top 20%)** against the standard **Centroid** localization method in terms of  error rate (in meters).
+* **2D Static & Dynamic Visualization:** Generates indoor heatmaps for static AP localization and an animated live-tracking radar for moving Rogue APs.
 
+---
 
 ## 📂 Repository Structure
-* `data/`: Contains indoor Wi-Fi RSSI and Data Rate measurement datasets (`.csv`).
-* `src/wimap_localization.py`: Main Python script for signal modeling, localization, and plotting.
-* `results/`: Auto-generated high-resolution signal curves and 2D indoor localization maps.
-* `report/`: Academic paper summary and experimental analysis report.
+* `data/`
+  * `sample_data.csv`: Synthetic dataset used to validate the core mathematical pipeline.
+  * `real_house_data.csv`: Real indoor Wi-Fi RSSI and Data Rate measurements collected across a single-story floor plan.
+* `src/`
+  * `1_static_wimap.py`: Core script for path-loss linear regression, Centroid vs. WiMAP benchmarking, and 2D static indoor mapping.
+  * `2_dynamic_live_radar.py`: Interactive real-time radar simulation tracking a moving Rogue AP via crowdsourced building devices.
+* `results/`
+  * `signal_analysis.png`: Path-loss linear regression and Data Rate vs. Distance plots.
+  * `indoor_map.png`: 2D indoor floor plan comparing actual, WiMAP, and Centroid router positions.
+  * `live_radar_final.png` & `live_radar_demo.mp4`: Visual snapshot and screen recording of the live animated Rogue AP radar.
+
+---
 
 ## 🚀 How to Run
-1. Install required dependencies:
+1. **Install required dependencies:**
    ```bash
    pip install pandas numpy matplotlib
    ```
-2. Run the localization script from the root directory:
+2. **Run Part 1 (Static AP Localization & Signal Analysis):**
    ```bash
-   python src/wimap_localization.py
+   python src/1_static_wimap.py
+   ```
+3. **Run Part 2 (Dynamic Live Rogue AP Radar):**
+   ```bash
+   python src/2_dynamic_live_radar.py
    ```
 
-## 🙏📚 Acknowledgment & Academic Reference
-This project was developed as part of the Wireless Networks course under the supervision and guidance of **Prof. Fahed Awad** (Jordan University of Science and Technology - JUST), the lead author of the original WiMAP research paper:
+---
 
-* **Prof. Fahed Awad**, Deema Abu-Hussien
-, Wala’ Al-Qur’an
-, Bayan Ta’ani *"WiMAP: Where is my access point?"*, 2016 7th International Conference on Information and Communication Systems (ICICS), Irbid, Jordan, 2016.
+## 🙏 Acknowledgment & Academic Reference
+This project was developed as part of the Wireless Networks course under the supervision and guidance of **Prof. Fahed Awad** (Jordan University of Science and Technology - JUST), building upon his original research paper:
+
+* **Prof. Fahed Awad**, Deema Abu-Hussien, Wala' Al-Quran, and Bayan Taani, *"WiMAP: Where is my access point?"*, 2016 7th International Conference on Information and Communication Systems (ICICS), Irbid, Jordan, 2016.
